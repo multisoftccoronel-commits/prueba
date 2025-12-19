@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8" />
+  <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bingo Premium</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+</head>
+
+<body>
+  <div id="app">
+    <header class="app-header">
+      <div class="header-title">
+        <h1>BINGO <span class="highlight">PREMIUM</span></h1>
+        <p class="developer-credit">Desarrollado por Cesar Coronel</p>
+      </div>
+      <div class="game-controls">
+        <button id="load-game-btn" class="btn secondary">Cargar Juego</button>
+        <button id="print-btn" class="btn secondary">Imprimir Cartones</button>
+        <button id="new-game-btn" class="btn secondary">Nuevo Juego</button>
+      </div>
+    </header>
+
+    <main class="game-container">
+      <!-- Left Panel: Current Ball & Controls -->
+      <section class="draw-section">
+        <div class="current-ball-container">
+          <div id="current-ball" class="ball-display empty">
+            <span>--</span>
+          </div>
+          <p class="label">Bola Actual</p>
+        </div>
+
+        <button id="draw-btn" class="btn primary large">SACAR BOLA</button>
+
+        <div class="last-balls">
+          <p class="label-small">Últimas 5</p>
+          <div id="history-row" class="history-row">
+            <!-- JS will populate this -->
+          </div>
+        </div>
+      </section>
+
+      <!-- Right Panel: The Board -->
+      <section class="board-section">
+        <div id="bingo-board" class="bingo-board">
+          <!-- JS will populate grid -->
+        </div>
+      </section>
+    </main>
+
+    <!-- Player Card Section (Optional/Bottom) -->
+    <section class="player-section">
+      <h2>Tu Cartón</h2>
+      <div class="card-container">
+        <div id="player-card" class="bingo-card">
+          <!-- JS will populate card -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Custom Modal -->
+    <div id="confirmation-modal" class="modal hidden">
+      <div class="modal-content">
+        <h3>¿Nuevo Juego?</h3>
+        <p>¿Estás seguro de querer empezar un juego nuevo? El progreso actual se perderá.</p>
+        <div class="modal-actions">
+          <button id="cancel-btn" class="btn secondary">Cancelar</button>
+          <button id="confirm-btn" class="btn primary">Aceptar</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Load Game Modal -->
+    <div id="load-game-modal" class="modal hidden">
+      <div class="modal-content load-modal">
+        <h3>Cargar Juego</h3>
+        <div id="games-list" class="games-list">
+          <!-- JS will populate this -->
+        </div>
+        <div class="modal-actions">
+          <button id="load-cancel-btn" class="btn secondary">Cancelar</button>
+        </div>
+      </div>
+    </div>
+    <!-- Print Cards Modal -->
+    <div id="print-modal" class="modal hidden">
+      <div class="modal-content">
+        <h3>Imprimir Cartones</h3>
+        <p>¿Cuántos cartones deseas imprimir?</p>
+        <div style="margin: 20px 0;">
+          <input type="number" id="print-count-input" class="print-input" min="1" max="100" value="6" />
+        </div>
+        <div class="modal-actions">
+          <button id="print-cancel-btn" class="btn secondary">Cancelar</button>
+          <button id="print-confirm-btn" class="btn primary">Imprimir</button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script type="module" src="/src/main.js"></script>
+</body>
+
+</html>

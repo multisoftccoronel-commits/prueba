@@ -1,0 +1,165 @@
+/* print.css - Diseño premium para impresión de cartones de bingo */
+
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;800&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Outfit', sans-serif;
+    background: #f5f5f5;
+    padding: 20px;
+}
+
+@media print {
+    body {
+        background: #fff;
+        padding: 10px;
+    }
+
+    .print-container {
+        gap: 15px !important;
+    }
+
+    .bingo-card-print {
+        break-inside: avoid;
+        page-break-inside: avoid;
+    }
+}
+
+.print-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    justify-content: center;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.bingo-card-print {
+    width: 350px;
+    background: linear-gradient(135deg, #ffffff 0%, #f8f9fa 100%);
+    border-radius: 12px;
+    padding: 15px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    border: 2px solid #2d3436;
+}
+
+.bingo-card-print table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 3px;
+}
+
+.bingo-card-print th {
+    background: linear-gradient(135deg, #6c5ce7 0%, #a29bfe 100%);
+    color: white;
+    font-weight: 800;
+    font-size: 1.4rem;
+    padding: 12px 8px;
+    border-radius: 8px;
+    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.2);
+}
+
+.bingo-card-print td {
+    background: #fff;
+    border: 2px solid #dfe6e9;
+    border-radius: 8px;
+    text-align: center;
+    padding: 12px 8px;
+    font-size: 1.2rem;
+    font-weight: 600;
+    color: #2d3436;
+}
+
+.bingo-card-print td.free-space {
+    background: linear-gradient(135deg, #fdcb6e 0%, #f39c12 100%);
+    color: #2d3436;
+    font-weight: 800;
+    font-size: 1.5rem;
+}
+
+/* Estilos específicos para impresión a color */
+@media print {
+    .bingo-card-print {
+        box-shadow: none;
+        border: 2px solid #2d3436;
+        background: linear-gradient(135deg, #ffffff 0%, #f8f9fa 100%) !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+    }
+
+    .bingo-card-print th {
+        background: linear-gradient(135deg, #6c5ce7 0%, #a29bfe 100%) !important;
+        color: white !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+    }
+
+    .bingo-card-print td {
+        border: 2px solid #dfe6e9;
+        background: #fff !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+    }
+
+    .bingo-card-print td.free-space {
+        background: linear-gradient(135deg, #fdcb6e 0%, #f39c12 100%) !important;
+        color: #2d3436 !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+    }
+}
+
+/* Título de la página */
+.print-header {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.print-header h1 {
+    font-size: 2.5rem;
+    font-weight: 800;
+    color: #2d3436;
+    margin-bottom: 5px;
+}
+
+.print-header p {
+    color: #636e72;
+    font-size: 1rem;
+}
+
+@media print {
+    .print-header {
+        margin-bottom: 20px;
+    }
+
+    .print-header h1 {
+        font-size: 1.8rem;
+    }
+}
+
+/* Card header with number */
+.card-header {
+    text-align: center;
+    margin-bottom: 10px;
+    padding-bottom: 8px;
+    border-bottom: 2px dashed #dfe6e9;
+}
+
+.card-number {
+    font-weight: 700;
+    font-size: 0.9rem;
+    color: #6c5ce7;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+@media print {
+    .card-number {
+        color: #333;
+    }
+}
